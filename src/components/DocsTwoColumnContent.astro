@@ -36,9 +36,14 @@
         );
       }
 
+      /* The "On this page" panel is fixed over the page, so it is painted with the page's own
+       * background: transparent, axe's colour-contrast reads its links against whatever it finds
+       * behind them, and on Linux it found an inline code chip on the threat model page (#189),
+       * 3.48:1. The panel's colour is the page's, so nothing a reader sees changes. */
       .right-sidebar {
         position: fixed;
         top: 0;
+        background-color: var(--sl-color-bg);
         border-inline-start: 1px solid var(--sl-color-hairline);
         padding-top: var(--sl-nav-height);
         width: 100%;
