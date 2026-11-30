@@ -6,20 +6,20 @@ them from the clip's brief in marketing/screenshots.manifest.json; edit them the
 
 1
 00:00:00.000 --> 00:00:03.500
-PersonalClaw 0.4.0, released 24 November 2026.
+PersonalClaw 0.4.2, released 27 November 2026.
 
 2
 00:00:03.500 --> 00:00:08.000
-The chat's agent orb draws a tool step as what its call does
+A stopped turn runs nothing more
 
 3
 00:00:08.000 --> 00:00:12.500
-A chat's plan and its approval belong to that chat alone.
+Each capability of an app has its own switch
 
 4
 00:00:12.500 --> 00:00:17.000
-A reload of Needs you or the Library starts the page's reads
+Before a schedule is saved, its next runs can be read
 
 5
 00:00:17.000 --> 00:00:20.000
-Every change in 0.4.0, with its source: personalclaw.dev/release.
+Every change in 0.4.2, with its source: personalclaw.dev/release.
