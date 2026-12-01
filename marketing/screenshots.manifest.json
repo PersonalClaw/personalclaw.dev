@@ -428,23 +428,23 @@
       ],
       "use": "site",
       "brief": {
-        "release": "0.4.2",
-        "date": "2026-11-27",
+        "release": "0.4.3",
+        "date": "2026-11-29",
         "highlights": [
           {
-            "text": "A stopped turn runs nothing more",
+            "text": "Messages queued behind a running turn survive a restart",
             "source": "chat"
           },
           {
-            "text": "Each capability of an app has its own switch",
+            "text": "Apps can add calendars beside the ones you share",
             "source": "apps"
           },
           {
-            "text": "Before a schedule is saved, its next runs can be read",
+            "text": "A run whose model fails is answered by the next model",
             "source": "triggers"
           }
         ],
-        "shareCopy": "PersonalClaw 0.4.2 ends a stopped turn even while its tool call still runs, gives each capability of an app its own switch, and reads out a schedule's next runs before it is saved. Every change, with its source: https://personalclaw.dev/release"
+        "shareCopy": "PersonalClaw 0.4.3 brings calendars to the agent, lets an answer take a reaction, and keeps what you queue: apps can add calendars beside the ones you share, messages queued behind a running turn survive a restart, and a run whose model fails is answered by the next model in its chain. Every change, with its source: https://personalclaw.dev/release"
       },
       "status": "shipping"
     },
@@ -474,23 +474,23 @@
       "placements": [],
       "use": "social",
       "brief": {
-        "release": "0.4.2",
-        "date": "2026-11-27",
+        "release": "0.4.3",
+        "date": "2026-11-29",
         "highlights": [
           {
-            "text": "A stopped turn runs nothing more",
+            "text": "Messages queued behind a running turn survive a restart",
             "source": "chat"
           },
           {
-            "text": "Each capability of an app has its own switch",
+            "text": "Apps can add calendars beside the ones you share",
             "source": "apps"
           },
           {
-            "text": "Before a schedule is saved, its next runs can be read",
+            "text": "A run whose model fails is answered by the next model",
             "source": "triggers"
           }
         ],
-        "shareCopy": "PersonalClaw 0.4.2 ends a stopped turn even while its tool call still runs, gives each capability of an app its own switch, and reads out a schedule's next runs before it is saved. Every change, with its source: https://personalclaw.dev/release"
+        "shareCopy": "PersonalClaw 0.4.3 brings calendars to the agent, lets an answer take a reaction, and keeps what you queue: apps can add calendars beside the ones you share, messages queued behind a running turn survive a restart, and a run whose model fails is answered by the next model in its chain. Every change, with its source: https://personalclaw.dev/release"
       },
       "status": "shipping"
     }
