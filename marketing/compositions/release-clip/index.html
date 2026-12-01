@@ -77,10 +77,16 @@
       }
       .line {
         position: absolute;
-        top: 52px;
         right: 120px;
         left: 120px;
         margin: 0;
+        /* The band above the window holds a line that wraps: a brief's 60 characters can take two
+           lines at this size, and a second line from a fixed top would run under the window. */
+        top: 0;
+        height: 148px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         font-size: 44px;
         font-weight: 450;
         line-height: 1.12;
