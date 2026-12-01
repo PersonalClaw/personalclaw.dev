@@ -5,65 +5,65 @@
   "sources": {
     "core": {
       "repository": "PersonalClaw/PersonalClaw",
-      "commit": "f2ef52507b2d4eb0143de675b16b1009cca91312",
-      "tag": "v0.4.2",
-      "installSha256": "c5fad3f80be652c432c102fb5272b269b1cce24bbf7dd1beda9a9f6132bd6575",
-      "installCommit": "f2ef52507b2d4eb0143de675b16b1009cca91312",
+      "commit": "15fe17938d97e8532968d12f9fb8a1025066770a",
+      "tag": "v0.4.3",
+      "installSha256": "e1a25666d0f80d96d9dce045e880b579b6b83e82999232cae2ff3a1a6dcd6b20",
+      "installCommit": "15fe17938d97e8532968d12f9fb8a1025066770a",
       "releaseAssets": [
         {
-          "name": "PersonalClaw-0.4.2-arm64.dmg",
-          "size": 216661104,
-          "sha256": "ed75a562071f40e2597252856158f5c0bf1d0587bf61366a55e4179ae7915b2f"
+          "name": "PersonalClaw-0.4.3-arm64.dmg",
+          "size": 216886472,
+          "sha256": "f083ed72591238d3b84212402d4066e6b301235712a16b290bc97b4f2babdea0"
         },
         {
-          "name": "personalclaw-0.4.2-py3-none-any.whl",
-          "size": 21095819,
-          "sha256": "8f7b27c72354d85b9b02c6fca58dcbdf36744858910d230191b72aed2d608103"
+          "name": "personalclaw-0.4.3-py3-none-any.whl",
+          "size": 21235084,
+          "sha256": "c555077c6271d21c36fc3cdf7346f550afaff9427b661e6301e5d4033eec4406"
         },
         {
-          "name": "PersonalClaw-0.4.2-x64.dmg",
-          "size": 227095603,
-          "sha256": "a671eae122101f1d6d4737675523d96b23f8e527fb5d0cfb00029f864f139ebd"
+          "name": "PersonalClaw-0.4.3-x64.dmg",
+          "size": 227364170,
+          "sha256": "304c87b04fb1344620912b730b798650d0938db87826f2c826c2147b25991219"
         },
         {
-          "name": "PersonalClaw-0.4.2.AppImage",
-          "size": 256027034,
-          "sha256": "73fd090e12c30a69122823dac8d159c1d4eeea6588648993d8a03904be5055a2"
+          "name": "PersonalClaw-0.4.3.AppImage",
+          "size": 256252629,
+          "sha256": "05cd7ed41c849d20d3b7da28bed824a292ca198c1a0f7af2fa2d4b1eabe9acb6"
         },
         {
-          "name": "personalclaw-0.4.2.tar.gz",
-          "size": 31923299,
-          "sha256": "6ea2d432a496f28a2fc81434e21fcb8a947e80ec9712058246ba5b8bba57e659"
+          "name": "personalclaw-0.4.3.tar.gz",
+          "size": 32219012,
+          "sha256": "68ded8ee63f67b60dc68e6d4a50b6b464205c27b6c122f9f6d14290a0d325514"
         },
         {
-          "name": "personalclaw-desktop_0.4.2_amd64.deb",
-          "size": 211350976,
-          "sha256": "94b22a4a7d0e6c65cf8b40bb91ce3cd8f4862cd315c55629782b05471cae8fde"
+          "name": "personalclaw-desktop_0.4.3_amd64.deb",
+          "size": 211237584,
+          "sha256": "a1fa44e8e8cb843d4e84bcdc3749584f7920a4ff8f6206de43a0293feaade162"
         },
         {
           "name": "personalclaw-gateway-amd64.spdx.json",
           "size": 8679279,
-          "sha256": "08977629f3a9b7a5cd602a07e2dd27fabcfc5e80a4dec7b1fd7aa970a01a3076"
+          "sha256": "a9bbd8a22c3217b0829cf135f62cee576fcdb2fe9c726b7997531395cb05dfb7"
         },
         {
           "name": "personalclaw-gateway-arm64.spdx.json",
           "size": 8631415,
-          "sha256": "70ce3ae3dd49d034a7933e8ea787dd0bb8f6068b3232a6c8edaecad9cca7da52"
+          "sha256": "7172e565e096dfe35f119f185d633d4d98c982233273212a5c391357d4182a5b"
         },
         {
           "name": "personalclaw-web-amd64.spdx.json",
           "size": 1224129,
-          "sha256": "9d0c83ee5db28da12661c69cca6090539081b0fad5579f4de75faf8407a03f6e"
+          "sha256": "caf470bdba65b46f0172c966da8741169c79ad58d0de55a52e5d992081785d35"
         },
         {
           "name": "personalclaw-web-arm64.spdx.json",
           "size": 1223299,
-          "sha256": "c44532784ed38bcb878ee807280faa8edabe5d2cc7c3b385ad4b84ee95f7e3c4"
+          "sha256": "4e9bf91ff8b0cd3ac115c274441d9418b39d2ada26a0018857d6d986a4f69d77"
         },
         {
           "name": "personalclaw-wheel.spdx.json",
           "size": 619236,
-          "sha256": "f194d099dacc5f53d5a2a4292aafd394941d8f2a221a2496dfb43f094a21e332"
+          "sha256": "64f639b87f5255d865dfe1809f92b7bd842fcd7142ac624ac5adc1d4f8761891"
         }
       ]
     },
