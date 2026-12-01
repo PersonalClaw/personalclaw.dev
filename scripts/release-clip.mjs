@@ -72,6 +72,8 @@ export function releaseClipComposition(brief, { id, format, extensions }) {
   const { width, height } = FORMATS[format];
   const { lines, end, length } = timeline(brief);
   const vertical = format === "vertical";
+  // Where the window starts: the landscape line fills the band above it.
+  const windowTop = vertical ? 600 : 148;
   const media = (line, index) => {
     const extension = extensions[line.source];
     if (!extension) throw new Error(`the brief's line "${line.text}" plays over ${line.source}, which the video names no source for`);
@@ -170,10 +172,17 @@ export function releaseClipComposition(brief, { id, format, extensions }) {
       }
       .line {
         position: absolute;
-        top: ${vertical ? 250 : 52}px;
         right: ${vertical ? 56 : 120}px;
         left: ${vertical ? 56 : 120}px;
-        margin: 0;
+        margin: 0;${vertical ? `
+        top: 250px;` : `
+        /* The band above the window holds a line that wraps: a brief's 60 characters can take two
+           lines at this size, and a second line from a fixed top would run under the window. */
+        top: 0;
+        height: ${windowTop}px;
+        display: flex;
+        align-items: center;
+        justify-content: center;`}
         font-size: ${vertical ? 58 : 44}px;
         font-weight: 450;
         line-height: 1.12;
@@ -182,7 +191,7 @@ export function releaseClipComposition(brief, { id, format, extensions }) {
       }
       .window {
         position: absolute;
-        top: ${vertical ? 600 : 148}px;
+        top: ${windowTop}px;
         left: ${vertical ? 40 : 200}px;
         width: ${vertical ? 640 : 880}px;
         height: ${vertical ? 400 : 550}px;
