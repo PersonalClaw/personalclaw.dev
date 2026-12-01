@@ -18,7 +18,10 @@ export const DENY = Object.freeze([
   // (/var/folders/…/T/tmp.XXXXXXXXXX), which a tool row can show as a resolved path.
   { what: "a host path", pattern: /\/Users\/|\/home\/[a-z]|PersonalClawWork|capture-0\d\d|\/var\/folders\/|\/private\/(?:tmp|var)\/|\btmp\.[A-Za-z0-9]{10}\b|\/tmp\/[^\s/]+\.[A-Za-z0-9]{6,}\b/ },
   { what: "the account name", pattern: /golani/i },
-  { what: "the model provider", pattern: /bedrock|us\.anthropic\.|aws[_ -]?(profile|region|access)/i },
+  // A Bedrock model id names the provider: an inference profile's id is a region prefix (`us.`,
+  // `eu.`, `jp.`, `us-gov.`, `apac.`, `global.`…), the vendor and the model, and a base model's id
+  // is the vendor and a model with its version (`anthropic.claude-…-v1:0`, `amazon.titan-…-v2:0`).
+  { what: "the model provider", pattern: /bedrock|\b(?:[a-z]{2}|us-gov|apac|global)\.(?:anthropic|amazon|meta|mistral|cohere|deepseek|ai21|writer|qwen|openai|twelvelabs|stability|luma)\.|\b(?:anthropic|amazon|meta|mistral|cohere|deepseek|ai21|writer|qwen|openai|twelvelabs|stability|luma)\.[a-z][a-z0-9.-]*?(?:-v\d|:\d)|aws[_ -]?(profile|region|access)/i },
   { what: "a key", pattern: /AKIA[0-9A-Z]{12,}|sk-[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY/ },
   { what: "a chat provider not answering", pattern: PROVIDER_DOWN },
   // The offline scripted provider (core's llm/scripted.py) replays a captured conversation's
