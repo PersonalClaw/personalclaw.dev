@@ -35,7 +35,9 @@
 // label is never its id or a provider type. The sync holds the constants below to the pinned
 // core's files that define them (manifestRulesDrift), and the two functions those id and label
 // rules are ported from by their fingerprint (refusalsDrift), so a re-pin that adds a provider
-// type, changes a pattern or changes either function fails until this port is re-read.
+// type, changes a pattern or changes either function fails until this port is re-read. Re-read at
+// core v0.4.3: PROVIDER_TYPES gains `calendar` (apps can supply calendars the agent reads); the
+// patterns and both functions are unchanged.
 
 /** The first-party app whose manifest the builders band shows. */
 const SNIPPET_APP = "web-tools";
@@ -114,6 +116,7 @@ export const MANIFEST_RULES = Object.freeze({
   providerTypes: Object.freeze([
     "action",
     "agent",
+    "calendar",
     "channel",
     "duty_gate",
     "inbox",
