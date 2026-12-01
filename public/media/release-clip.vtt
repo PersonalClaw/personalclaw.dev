@@ -6,20 +6,20 @@ them from the clip's brief in marketing/screenshots.manifest.json; edit them the
 
 1
 00:00:00.000 --> 00:00:03.500
-PersonalClaw 0.4.2, released 27 November 2026.
+PersonalClaw 0.4.3, released 29 November 2026.
 
 2
 00:00:03.500 --> 00:00:08.000
-A stopped turn runs nothing more
+Messages queued behind a running turn survive a restart
 
 3
 00:00:08.000 --> 00:00:12.500
-Each capability of an app has its own switch
+Apps can add calendars beside the ones you share
 
 4
 00:00:12.500 --> 00:00:17.000
-Before a schedule is saved, its next runs can be read
+A run whose model fails is answered by the next model
 
 5
 00:00:17.000 --> 00:00:20.000
-Every change in 0.4.2, with its source: personalclaw.dev/release.
+Every change in 0.4.3, with its source: personalclaw.dev/release.
