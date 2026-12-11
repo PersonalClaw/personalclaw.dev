@@ -4,9 +4,13 @@
   One real recording of the released app (the `approve-enter` clip in
   marketing/screenshots.manifest.json), staged into assets/ by `npm run render:videos`, 3.8
   seconds, silent: on Needs you, from keyboard focus reaching the approval's card, through Cmd
-  Enter, to the card's "Approved." The Tabs before it walk the sidebar, so the loop starts where
+  Enter, to the card's "Approved." The Tabs before it walk the sidebar, so the loop starts as
   focus reaches the card. `data-media-start` is where the action begins in the recording, set from its
-  beat times when it is captured at the release. It fades up from the theater's dark and back down
+  beat times when it is captured at the release. The recording is cut once: while Cmd Enter's
+  answer is sent, the card's Allow and Deny are busy for about 0.4 s and look no different, so the
+  loop goes from the focused card straight to its "Approved." That stretch and the take's first
+  load are the clip's `loading` in the manifest, and validate:marketing-manifest fails a cut into
+  either (scripts/clip-loading.mjs). It fades up from the theater's dark and back down
   to it, so it repeats with no seam: a paused Web Animation the runtime seeks, on a root marked
   `data-no-timeline` because no GSAP timeline is registered. Nothing loads from the network.
 -->
@@ -43,7 +47,9 @@
     <div id="main" data-composition-id="main" data-no-timeline data-start="0" data-duration="3.8" data-width="1280" data-height="800">
       <div id="frame">
         <video id="action" class="clip" src="assets/approve-enter.webm" muted playsinline
-          data-start="0" data-duration="3.8" data-media-start="7.9" data-track-index="1"></video>
+          data-start="0" data-duration="1.1" data-media-start="7.35" data-track-index="1"></video>
+        <video id="approved" class="clip" src="assets/approve-enter.webm" muted playsinline
+          data-start="1.1" data-duration="2.7" data-media-start="8.9" data-track-index="2"></video>
       </div>
     </div>
     <script>
