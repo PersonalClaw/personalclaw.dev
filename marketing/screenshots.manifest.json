@@ -1,9 +1,9 @@
 {
   "$schema": "./screenshots.schema.json",
   "schemaVersion": 1,
-  "targetRelease": "0.4.3",
+  "targetRelease": "0.4.5",
   "capture": {
-    "instance": "A scratch home, never the install's own: seed core's demo home into it and run a gateway on a free loopback port (PERSONALCLAW_HOME=/tmp/pc-showcase personalclaw gateway --seed demo-home --seed-replace --port 10021 --no-open --json-ready), as core's docs/screenshots/CAPTURE.md describes. The seed carries projects, tasks, knowledge documents and markdown memory, and binds no model, so install a model app and bind chat (and embedding and speech-to-text, so no surface waits on a model) before any turn. Chat, the approval and the edits are the gateway's own turns. At 0.4.3 they are real turns on a hosted model bound for the throwaway home only, and every tool those turns call runs for real: the agent reads the parser, the tests fail, and its edit waits on the approval. No frame may name the model's provider or its account (scripts/capture-guard.mjs). Embedding and speech-to-text are bound to the same account, the embedder through a provider entry named \"cloud\", so Memory's Embedded tile names no vendor. The Tide Table project's brief says its commands run in its folder, so the agent names files and runs commands relative to it. The goal loop is the demo home's finished one. The two workflows that wait on a choice are saved through the gateway's own API and run by hand through their automations and the gateway's API, and the reading digest's choice is answered on its Needs you card. A second chat, in Reading Pipeline, searches the Library for the week's three long reads and saves Sunday's digest as an artifact, which Show on Home then keeps on Home. Then photograph each appView with scripts/capture-app-shots.mjs, which signs its browser in with the gateway's token.",
+    "instance": "A scratch home, never the install's own: seed core's demo home into it and run a gateway on a free loopback port (PERSONALCLAW_HOME=/tmp/pc-showcase personalclaw gateway --seed demo-home --seed-replace --port 10021 --no-open --json-ready), as core's docs/screenshots/CAPTURE.md describes. The seed carries projects, tasks, knowledge documents and markdown memory, and binds no model, so install a model app and bind chat (and embedding and speech-to-text, so no surface waits on a model) before any turn. Chat, the approval and the edits are the gateway's own turns. At 0.4.5 they are real turns on a hosted model bound for the throwaway home only, and every tool those turns call runs for real: the agent reads the parser, the tests fail, and its edit waits on the approval. No frame may name the model's provider or its account (scripts/capture-guard.mjs). Embedding and speech-to-text are bound to the same account, the embedder through a provider entry named \"cloud\", so Memory's Embedded tile names no vendor. The gateway runs with a throwaway HOME too, and the Tide Table repository sits in it (~/code/tide-table): the agent is told its folder from ~, so its tool rows and the approval name files from ~ and no host path shows. The goal loop is the demo home's finished one. The two workflows that wait on a choice are saved through the gateway's own API and run by hand through their automations and the gateway's API, and the reading digest's choice is answered on its Needs you card. A second chat, in Reading Pipeline, searches the Library for the week's three long reads and saves Sunday's digest as an artifact, which is then pinned to Home. The tour's ARTIFACT_NAME is that artifact's full name, because the tour taps the first visible text that holds it and the sidebar's chat titles hold it too. Then photograph each appView with scripts/capture-app-shots.mjs, which signs its browser in with the gateway's token.",
     "theme": "dark",
     "aspectRatio": "8:5",
     "notes": "All shots come from the one home, so they read as one workspace. Capture against a RELEASED tag build, never an unmerged branch, and review every PNG in marketing/.captures/ before promoting it into src/assets/."
@@ -15,7 +15,7 @@
       "appView": "Home (the Overview, the landing view)",
       "minWidth": 1200,
       "minHeight": 750,
-      "scenario": "Home's Overview, lived in: the band counting the three asks that wait on you (a chat's command approval and the two workflows' choices) with its Answer, your agents' day with the scheduled work ahead, the digest an agent saved shown on Home, and under Recent activity the digest's run and the self-remediation check. Since 0.3.9 Needs you is a page of its own (the needs-you shot), and the band's Answer opens it.",
+      "scenario": "Home's Overview, lived in: the band counting the three asks that wait on you (a chat's edit approval and the two workflows' choices) with its Answer, your agents' day with the scheduled work ahead, the day's unattended spend, the digest an agent saved under Pinned, and Recent trigger runs in its empty state. Since 0.3.9 Needs you is a page of its own (the needs-you shot), and the band's Answer opens it.",
       "value": "One home surfaces what waits on you, beside current work and recent conversations.",
       "placements": [
         {
@@ -51,7 +51,7 @@
       "appView": "Agentic chat session (with tool use + approval visible)",
       "minWidth": 1600,
       "minHeight": 1000,
-      "scenario": "A real conversation where the agent read the code, ran the tests and explained the bug, then moved into an edit that waits on the approval boundary: the 'Needs your OK' line and the permission card, with what the call does (Writes files) and how long the choice is remembered. Believable developer topic. This is the product-page HERO (largest shot) — must look substantive.",
+      "scenario": "A real conversation where the agent read the code, ran the tests and explained the bug, then moved into an edit that waits on the approval boundary: the 'Needs your OK' line and the permission card, with what the call does (Writes files) and how long the choice is remembered, above the chat box's two pickers, Agent and Model, and its gear. Believable developer topic. This is the product-page HERO (largest shot) — must look substantive.",
       "value": "Move from conversation to tools and durable work without surrendering the approval boundary.",
       "placements": [
         {
@@ -75,7 +75,7 @@
       "appView": "Goal loop cockpit (a finished loop and its findings)",
       "minWidth": 1280,
       "minHeight": 800,
-      "scenario": "A goal loop that ran on its own: the goal statement, its cycle count, and Details open on its findings log, one recorded finding a cycle. At 0.4.3 this is the demo home's finished loop; a loop that leaves a report (a summary, an evidence table citing the files, and a proposed change) is the shot to take when one is run on the home. Shows delegation-of-a-goal, not a prompt.",
+      "scenario": "A goal loop that ran on its own: the goal statement, its cycle count, and Details open on its findings log, one recorded finding a cycle. At 0.4.5 this is the demo home's finished loop; a loop that leaves a report (a summary, an evidence table citing the files, and a proposed change) is the shot to take when one is run on the home. Shows delegation-of-a-goal, not a prompt.",
       "value": "Launched from within your projects, autonomous loops plan, act, and report against a goal while remaining observable and pausable.",
       "placements": [
         {
@@ -277,8 +277,8 @@
       "sources": [
         "tour"
       ],
-      "capturedAt": "0.4.3",
-      "durationSeconds": 64.03,
+      "capturedAt": "0.4.5",
+      "durationSeconds": 63.93,
       "posterAtSeconds": 2,
       "crf": 29,
       "width": 1280,
@@ -312,7 +312,7 @@
         "approval-wait",
         "approve-enter"
       ],
-      "capturedAt": "0.4.3",
+      "capturedAt": "0.4.5",
       "durationSeconds": 10,
       "posterAtSeconds": 0.6,
       "crf": 24,
@@ -342,7 +342,7 @@
       "sources": [
         "approve-enter"
       ],
-      "capturedAt": "0.4.3",
+      "capturedAt": "0.4.5",
       "durationSeconds": 3.8,
       "posterAtSeconds": 0.6,
       "crf": 24,
@@ -372,7 +372,7 @@
       "sources": [
         "app-install"
       ],
-      "capturedAt": "0.4.3",
+      "capturedAt": "0.4.5",
       "durationSeconds": 4.61,
       "posterAtSeconds": 0.6,
       "crf": 24,
@@ -404,7 +404,7 @@
         "dashboard",
         "triggers"
       ],
-      "capturedAt": "0.4.3",
+      "capturedAt": "0.4.5",
       "durationSeconds": 20,
       "posterAtSeconds": 1.5,
       "crf": 28,
@@ -457,7 +457,7 @@
         "dashboard",
         "triggers"
       ],
-      "capturedAt": "0.4.3",
+      "capturedAt": "0.4.5",
       "durationSeconds": 20,
       "posterAtSeconds": 1.5,
       "crf": 26,
@@ -501,7 +501,7 @@
       "file": "marketing/.captures/clips/home-lanes.webm",
       "width": 1440,
       "height": 900,
-      "scenario": "Home's Overview, its band counting what waits on you (a chat's command approval and two workflows' choices), the digest an agent saved shown on Home and the digest's run under Recent activity; held still about 4 s.",
+      "scenario": "Home's Overview, its band counting what waits on you (a chat's edit approval and two workflows' choices), the digest an agent saved under Pinned; held still about 4 s.",
       "status": "shipping",
       "loading": []
     },
@@ -537,7 +537,7 @@
       "width": 1440,
       "height": 900,
       "scenario": "On Needs you, Tab to the pending approval card, press Cmd Enter, and it is answered in place; about 6 s.",
-      "loading": [[0.37, 0.86]],
+      "loading": [[0.12, 0.49], [8.49, 8.86]],
       "status": "shipping"
     },
     {
@@ -546,7 +546,7 @@
       "width": 1440,
       "height": 900,
       "scenario": "In Apps, open one app that needs no key, read its consent dialog, install, and it shows installed; about 6 s.",
-      "loading": [[0.36, 5.7], [8.6, 10.45], [12.59, 15.5]],
+      "loading": [[0.24, 0.73], [12.37, 14.55]],
       "status": "shipping"
     },
     {
@@ -554,8 +554,8 @@
       "file": "marketing/.captures/clips/tour.webm",
       "width": 1440,
       "height": 810,
-      "scenario": "Core's demo click-path at the release (docs/demo/CLICKPATH.md, docs/demo/capture_demo.mjs), played on the release's own screens: Home, Chat, Approval, a goal loop with its findings, the Library's search and back to Home, about 73 s, with each beat's start time recorded for the composition's data-media-start. Its artifact beat plays when the home holds an artifact the agent made.",
-      "loading": [[0.51, 0.6], [0.81, 1.01], [10.54, 10.65], [42.57, 42.98], [57.51, 57.91], [61.55, 62.05], [71.5, 71.8], [81.66, 81.86]],
+      "scenario": "Core's demo click-path at the release (docs/demo/CLICKPATH.md, docs/demo/capture_demo.mjs), played on the release's own screens: Home, Chat, Approval, a goal loop with its findings, the Library's search and back to Home, about 84 s, with each beat's start time recorded for the composition's data-media-start. Its artifact beat plays when the home holds an artifact the agent made.",
+      "loading": [[0.42, 0.91], [10.54, 10.64], [42.51, 42.81], [57.29, 57.7], [61.34, 61.74], [71.36, 71.66], [81.51, 81.61]],
       "status": "shipping"
     }
   ]
