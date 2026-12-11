@@ -401,7 +401,7 @@
       "composition": "marketing/compositions/release-clip/index.html",
       "sources": [
         "chat",
-        "apps",
+        "dashboard",
         "triggers"
       ],
       "capturedAt": "0.4.3",
@@ -428,23 +428,23 @@
       ],
       "use": "site",
       "brief": {
-        "release": "0.4.3",
-        "date": "2026-11-29",
+        "release": "0.4.5",
+        "date": "2026-12-10",
         "highlights": [
           {
-            "text": "Messages queued behind a running turn survive a restart",
+            "text": "The chat box has two pickers, Agent and Model",
             "source": "chat"
           },
           {
-            "text": "Apps can add calendars beside the ones you share",
-            "source": "apps"
+            "text": "Home's sections and empty states say more in fewer words",
+            "source": "dashboard"
           },
           {
-            "text": "A run whose model fails is answered by the next model",
+            "text": "An automation's form says more in fewer words",
             "source": "triggers"
           }
         ],
-        "shareCopy": "PersonalClaw 0.4.3 brings calendars to the agent, lets an answer take a reaction, and keeps what you queue: apps can add calendars beside the ones you share, messages queued behind a running turn survive a restart, and a run whose model fails is answered by the next model in its chain. Every change, with its source: https://personalclaw.dev/release"
+        "shareCopy": "PersonalClaw 0.4.5 is a security release: an unattended task now refuses every call that only a person may answer. It also gives the chat box two pickers, Agent and Model, has Home and an automation's form say more in fewer words, and starts a new loop Attended. Every change, with its source: https://personalclaw.dev/release"
       },
       "status": "shipping"
     },
@@ -454,7 +454,7 @@
       "composition": "marketing/compositions/release-clip-vertical/index.html",
       "sources": [
         "chat",
-        "apps",
+        "dashboard",
         "triggers"
       ],
       "capturedAt": "0.4.3",
@@ -474,23 +474,23 @@
       "placements": [],
       "use": "social",
       "brief": {
-        "release": "0.4.3",
-        "date": "2026-11-29",
+        "release": "0.4.5",
+        "date": "2026-12-10",
         "highlights": [
           {
-            "text": "Messages queued behind a running turn survive a restart",
+            "text": "The chat box has two pickers, Agent and Model",
             "source": "chat"
           },
           {
-            "text": "Apps can add calendars beside the ones you share",
-            "source": "apps"
+            "text": "Home's sections and empty states say more in fewer words",
+            "source": "dashboard"
           },
           {
-            "text": "A run whose model fails is answered by the next model",
+            "text": "An automation's form says more in fewer words",
             "source": "triggers"
           }
         ],
-        "shareCopy": "PersonalClaw 0.4.3 brings calendars to the agent, lets an answer take a reaction, and keeps what you queue: apps can add calendars beside the ones you share, messages queued behind a running turn survive a restart, and a run whose model fails is answered by the next model in its chain. Every change, with its source: https://personalclaw.dev/release"
+        "shareCopy": "PersonalClaw 0.4.5 is a security release: an unattended task now refuses every call that only a person may answer. It also gives the chat box two pickers, Agent and Model, has Home and an automation's form say more in fewer words, and starts a new loop Attended. Every change, with its source: https://personalclaw.dev/release"
       },
       "status": "shipping"
     }
