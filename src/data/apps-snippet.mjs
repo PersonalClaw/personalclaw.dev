@@ -37,7 +37,11 @@
 // rules are ported from by their fingerprint (refusalsDrift), so a re-pin that adds a provider
 // type, changes a pattern or changes either function fails until this port is re-read. Re-read at
 // core v0.4.3: PROVIDER_TYPES gains `calendar` (apps can supply calendars the agent reads); the
-// patterns and both functions are unchanged.
+// patterns and both functions are unchanged. Re-read at core v0.4.5: PROVIDER_TYPES gains
+// `connection` (an account's shared runtime, with no switch of its own), and capability_refusals
+// adds _needs_refusals, which reads only a provider's new `needs` list. The port reads no `needs`,
+// so it refuses any provider that declares one, and the rules for a provider without it are
+// unchanged; _label_refusals and the patterns are unchanged.
 
 /** The first-party app whose manifest the builders band shows. */
 const SNIPPET_APP = "web-tools";
@@ -95,7 +99,7 @@ export const CORE_CAPABILITY_IDS_PATH = "src/personalclaw/apps/capability_ids.py
  * core, so a changed body is drift too, and so is a function that moved or is defined twice.
  */
 export const REFUSAL_FINGERPRINTS = Object.freeze({
-  capability_refusals: "23243a00d5fd202319ae96c172458d5c601ebd6574c01d83f639a36c10c025c9",
+  capability_refusals: "74fc0e5a95881ded19799428096f0cf4115e094ffc5e3cadef5ccbf7a2e91653",
   _label_refusals: "1f31c9ddc8fe5c4cee0b529c5f8b3fa2434ad2597b6737356db0bc73a13bf506"
 });
 
@@ -118,6 +122,7 @@ export const MANIFEST_RULES = Object.freeze({
     "agent",
     "calendar",
     "channel",
+    "connection",
     "duty_gate",
     "inbox",
     "knowledge",
