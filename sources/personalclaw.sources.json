@@ -5,85 +5,85 @@
   "sources": {
     "core": {
       "repository": "PersonalClaw/PersonalClaw",
-      "commit": "cd2a0526585bf01a188b4a26f3477f765ff17a60",
-      "tag": "v0.4.5",
-      "installSha256": "5283aa9bde561aaf2f8c6dccc2cf3d32681daf510362a620ed6e9fd0943294c0",
-      "installCommit": "cd2a0526585bf01a188b4a26f3477f765ff17a60",
+      "commit": "09483d98523f2fb3372fc46a0734d898b14e4ebf",
+      "tag": "v0.4.7",
+      "installSha256": "6924f5027f2f484964c7483e7ebddc61dd13c80c176ef06fb217957473f7b1ad",
+      "installCommit": "09483d98523f2fb3372fc46a0734d898b14e4ebf",
       "releaseAssets": [
         {
-          "name": "PersonalClaw-0.4.5-arm64.dmg",
-          "size": 217044326,
-          "sha256": "36e9b51a848244601b4b60aaf6f990c442825f6907e07fb1f8b1a2d3cd8a25d8"
+          "name": "PersonalClaw-0.4.7-arm64.dmg",
+          "size": 217185921,
+          "sha256": "60e70dfde6c3341ddefae814a9177b8a86815ab2cf1bf5ac3cfbaaf0af50d557"
         },
         {
-          "name": "personalclaw-0.4.5-py3-none-any.whl",
-          "size": 21339274,
-          "sha256": "bc23f20319055e3ebbd22f1699beb889a9a2b070d1c7aa50518154d12a5e7385"
+          "name": "personalclaw-0.4.7-py3-none-any.whl",
+          "size": 21408522,
+          "sha256": "1eca82e717a1d9ecc8c25dd10141ed9a9703fd7e988c809120251cc9fe9824fa"
         },
         {
-          "name": "PersonalClaw-0.4.5-x64.dmg",
-          "size": 227508632,
-          "sha256": "b2182159e2ff9c46e93c44aba4b36e571a05b1c31a477eaf08271f5043ab044e"
+          "name": "PersonalClaw-0.4.7-x64.dmg",
+          "size": 227621219,
+          "sha256": "95dd32c89d7309b40739d2b63cf827eafd79ce01d00289ae6205b3015de953af"
         },
         {
-          "name": "PersonalClaw-0.4.5.apk",
-          "size": 5174726,
-          "sha256": "ac0ac6cd6accd89b438ef9688de18f0c15792f3e28a27bf5608dcbd85a740790"
+          "name": "PersonalClaw-0.4.7.apk",
+          "size": 5183070,
+          "sha256": "b988c342b3d17e42dde015a6d57bb0bf6a506936bff222aa9ac1bcf68e55ef1f"
         },
         {
-          "name": "PersonalClaw-0.4.5.apk.idsig",
+          "name": "PersonalClaw-0.4.7.apk.idsig",
           "size": 47507,
-          "sha256": "64ec27c059131d40c7dc740272de577a7be7739f8c8e15ab295b302887639755"
+          "sha256": "055d6cafdb0afb1ed6f27ab3e20fcaa465d8239b5a554050538ad8a2d6ffe455"
         },
         {
-          "name": "PersonalClaw-0.4.5.apk.sha256",
+          "name": "PersonalClaw-0.4.7.apk.sha256",
           "size": 89,
-          "sha256": "9295f87b5e1429d9e047166fbeac5468b054c02864f87cb57683bcb23c22f6b6"
+          "sha256": "3e297b696492a8970b5def7fe3f3b161fb4026b57fc5f165ce743129049028bd"
         },
         {
-          "name": "PersonalClaw-0.4.5.AppImage",
-          "size": 256424789,
-          "sha256": "7b84a869734320467a0582a691e1fcdd318b7651c5aaad3a6e145a30b1579ef9"
+          "name": "PersonalClaw-0.4.7.AppImage",
+          "size": 256535565,
+          "sha256": "e03495b9130c0c457707900d9431693211a9c70596f52d0c1d8e5670f21f01b6"
         },
         {
-          "name": "personalclaw-0.4.5.tar.gz",
-          "size": 32460127,
-          "sha256": "74dbdeeef54988c064442fa932c60a90b94d319a64bb0b1b1f830e2434bc8117"
+          "name": "personalclaw-0.4.7.tar.gz",
+          "size": 32703462,
+          "sha256": "564409c4246f000256b218b39d8e57066618aeaa58da577b5abfa02c3cc28f65"
         },
         {
-          "name": "personalclaw-android-0.4.5.spdx.json",
+          "name": "personalclaw-android-0.4.7.spdx.json",
           "size": 6562,
-          "sha256": "bd597eea5a6a7627e4534f151f1509e4b534e2618bdc54e26764e219a152d36f"
+          "sha256": "62a3e194a70b09a253adbdba3a3a93a88a27c0a0c32b6bbac459c2ea22233d95"
         },
         {
-          "name": "personalclaw-desktop_0.4.5_amd64.deb",
-          "size": 210795868,
-          "sha256": "f841a7669a8d48476be58a491e4a0e7494a177162473dae8c890928335b8d0e6"
+          "name": "personalclaw-desktop_0.4.7_amd64.deb",
+          "size": 211766124,
+          "sha256": "1de50a48b9598c75fa1eb3b78823735990237073f2c11f46e0d58bf566fa3f09"
         },
         {
           "name": "personalclaw-gateway-amd64.spdx.json",
           "size": 8931276,
-          "sha256": "f572bb067721b3cb286f38d511554db3aac91ad384ebe54a04822e6a0f4fce2b"
+          "sha256": "03c79b33871a996b30f952121435dbb5350ba848641b602876a64e27945aa150"
         },
         {
           "name": "personalclaw-gateway-arm64.spdx.json",
           "size": 8881405,
-          "sha256": "81746e0b55c6ede7ecce8fe8a977737e10288c06d07a6afef1b86ad1815b468e"
+          "sha256": "8df0291cb70447350a99c28fbd942bb165826caa324ebb92f1c03c25101850ba"
         },
         {
           "name": "personalclaw-web-amd64.spdx.json",
           "size": 1224338,
-          "sha256": "1b18a16db838b2939a4a790f5ffa045d13e9f7abeab6eccfe334d4c77e4ace7d"
+          "sha256": "f491fe1d8f2186b05f16c63624bcf3ea9df5914c703714973ee02f509ad31ddd"
         },
         {
           "name": "personalclaw-web-arm64.spdx.json",
           "size": 1223508,
-          "sha256": "31139395e410cd2f18804e45f88ad8b06e617969d8c5030e15502130722891e0"
+          "sha256": "d9dac8b4bb24e4adb162f6ab91826b63963dda78434b37fa787139020b9c6026"
         },
         {
           "name": "personalclaw-wheel.spdx.json",
           "size": 619236,
-          "sha256": "d2aa010c4f706332cd925fae99b6f3928543e37d79a3d2c647e2dda6a2d5c7e2"
+          "sha256": "96447242226bb73738f95317159418a73866d39a09d97ee9bf2bfaaa9f9d8997"
         }
       ]
     },

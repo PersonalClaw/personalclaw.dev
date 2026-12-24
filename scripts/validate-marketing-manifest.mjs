@@ -11,8 +11,8 @@
 //      screenshot committed without a manifest entry, or a manifest entry whose
 //      file was deleted, both fail here).
 //   4. every placement `file` exists in the repo (the site location is real).
-//   5. manifest targetRelease === package.json version (captures were taken for
-//      the release the site publishes; a new release without a re-capture reds).
+//   5. manifest targetRelease is the release the site publishes (package.json), or an older one,
+//      which the pages then name; never a newer one and never none.
 //   6. videos (#94): every shipping video's output, poster, captions and chapters exist, a
 //      narrative video has captions, each source names a shot, each output fits its
 //      byte budget, each audio asset has its file (its source and licence are the
@@ -28,6 +28,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
+import { captureReleaseProblem } from "../src/data/capture-release.mjs";
 import { loadingCuts, windowProblems } from "./clip-loading.mjs";
 
 const siteRoot = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -106,21 +107,14 @@ export function manifestProblems(repositoryRoot = siteRoot) {
     }
   }
 
-  // 5. capture ↔ release parity — the shots must have been (re-)captured for the
-  // version this site publishes. validate-release-parity already pins package.json
-  // to the published core tag; pinning targetRelease to package.json closes the
-  // loop: the day a new release ships without a re-capture pass, this reds instead
-  // of the site silently showing the previous release's chrome. (The manifest's own
-  // rule: every SHIPPING shot is re-captured each release — this makes that rule
-  // mechanical rather than remembered.)
+  // 5. capture ↔ release: the manifest names the release its pictures show. It is the one this
+  // site publishes, or an older one, which every page then says in its footer (validate:build
+  // holds the built pages to that line; src/data/capture-release.mjs). A newer release, or none,
+  // fails: without a re-capture pass a new release may ship with its pins, but never with the
+  // previous release's pictures passed off as its own.
   const siteVersion = readJson(join(repositoryRoot, "package.json")).version;
-  if (manifest.targetRelease !== siteVersion) {
-    problems.push(
-      `capture/release drift: manifest targetRelease is "${manifest.targetRelease}" but the site ` +
-        `publishes ${siteVersion} — re-capture the shipping shots against a ${siteVersion} gateway ` +
-        `(scripts/capture-app-shots.mjs + the manifest runbook), then bump targetRelease`,
-    );
-  }
+  const captureProblem = captureReleaseProblem(manifest.targetRelease, siteVersion);
+  if (captureProblem) problems.push(`capture/release drift: ${captureProblem}`);
 
   // 6. videos — the files each shipping entry plays, its budget, and nothing unowned in
   // public/media/.

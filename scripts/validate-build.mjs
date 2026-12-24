@@ -38,6 +38,7 @@ import { frameFor } from "../src/data/section-frame.mjs";
 import { pngSize, socialImageProblems, videoProblems } from "./social-image-check.mjs";
 import { FRAMES_MAP, FRAMES_STAMP, currentSpecs, staleFrames } from "./social-frames.mjs";
 import { versionLabels } from "./version-labels.mjs";
+import { captureNote, captureNoteProblems } from "../src/data/capture-release.mjs";
 
 const root = process.cwd();
 const distDir = path.resolve(root, process.env.DIST_DIR ?? "dist");
@@ -702,6 +703,18 @@ if (releaseFacts.channel === "released") {
     entry: releaseClipEntry(marketing, version)
   })) {
     fail(problem);
+  }
+}
+
+// While the pictures show an older release than the one published, every page with the site's
+// footer names it, once; while they show this one, none does (src/data/capture-release.mjs).
+{
+  const marketing = JSON.parse(
+    await readFile(path.join(root, "marketing", "screenshots.manifest.json"), "utf8")
+  );
+  const note = captureNote(marketing.targetRelease, releaseFacts.core.version);
+  for (const routePath of ["/", "/product", "/compare", "/apps", "/security", "/release", "/blog", "/registry"]) {
+    for (const problem of captureNoteProblems(await readHtml(routePath), routePath, note)) fail(problem);
   }
 }
 

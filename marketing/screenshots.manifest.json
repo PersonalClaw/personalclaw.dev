@@ -446,7 +446,7 @@
         ],
         "shareCopy": "PersonalClaw 0.4.5 is a security release: an unattended task now refuses every call that only a person may answer. It also gives the chat box two pickers, Agent and Model, has Home and an automation's form say more in fewer words, and starts a new loop Attended. Every change, with its source: https://personalclaw.dev/release"
       },
-      "status": "shipping"
+      "status": "new-needs-placement"
     },
     {
       "id": "release-clip-vertical",

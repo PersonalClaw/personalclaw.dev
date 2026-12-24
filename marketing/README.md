@@ -54,8 +54,10 @@ fails a composition the brief no longer yields, and once the site pins the brief
 its changelog does not say; it also keeps the brief's words to the /compare ledger and out of the
 words #97 bans.
 
-**Key rule:** every **shipping** shot is **re-captured every release** — there is no
-"still current, skip it" state. Even a small UI shift changes a shot, so the whole
+**Key rule:** every **shipping** shot is **re-captured for every release** — there is no
+"still current, skip it" state. A release may be published before its pictures are taken: then
+`targetRelease` keeps naming the older release they show, and every page says so in its footer
+(`src/data/capture-release.mjs`) until the capture pass is done. Even a small UI shift changes a shot, so the whole
 shipping set is re-shot against each `targetRelease`. A `new-needs-placement` shot is a
 candidate awaiting a placement decision (its asset is captured once placed).
 

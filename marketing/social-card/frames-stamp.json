@@ -1,44 +1,44 @@
 {
   "frames": {
     "/": {
-      "inputs": "c97b38af621fb6d2e86406fb3a81236653b8d238498c10064c965d4bbec720e7",
-      "png": "a4a81edb395e0f48c9732d7e402c43e2ce12181d351f986897799ae745c71b76"
+      "inputs": "908efbfbe56586b4639c8fe5ffcbf5e5bde01507eec51484209f6bd83438441b",
+      "png": "f57240a30b5fde49e728476ac7581b052e08c2e60a88d7b708b52929e151af82"
     },
     "/product": {
-      "inputs": "49195feb749c09be616e62216abe749ed780995a5f5de5ae4698cce32626a457",
-      "png": "e78d2edb858b3c44eb322d555a3cf624b1ebe623e22c38127f134fac9b3b8dea"
+      "inputs": "38881857b8c40bfae0c1dfa4b274898d8fe6da15bee724da390b27071bec649d",
+      "png": "2d50a8bed1fca53a6441e19efa372beba8f2069d4f4a71f9d75dbe83bf933619"
     },
     "/apps": {
-      "inputs": "336ae6c01731f27d77699545725629d197f7a6a5643d376bec8a4a72d0fa449b",
-      "png": "f453eab94c885935351786e7701001108400765571e9238000179e2f0501a16f"
+      "inputs": "c92390b975c6ae8606657661cf402b1c2e14d1671eb2e9a1c5ff45e7a0d48752",
+      "png": "928ab5eb5ced0f45bf8e5ca1667b7245e15b298d3fac2237cad3341e362d334c"
     },
     "/security": {
-      "inputs": "952b2890da70557fc23608098dd9718dce59d9274b5bca78210d2bdb003da29c",
-      "png": "5c15a2d53124efbf129770d69bed19b7fe5baa63130b4f8bf47732cdbbfbba42"
+      "inputs": "c1db11c9967e56ab337a959506dd5d4f4796f8df55998a599eeed7f2c88ca55b",
+      "png": "90d220cbb18255686e1fdcd8d5527396dec69b037efad48ebb7c27866d43b64c"
     },
     "/release": {
-      "inputs": "46ff1931db3e180cacef699acb107f28cbb774a8743705fe194624f7f66cd126",
-      "png": "57639f84a4f83b761b8874425345f7a0e2870883880329e9fe241512322f2a17"
+      "inputs": "48b6e1722fcff7ace1a5f906f5ac6930c2777bf90e25b1fe210b6fb8de2474bf",
+      "png": "5144c196050e7b5c8a5a036ec566548a4ffa1bbbea355710031fd5a7a1cf33d3"
     },
     "/compare": {
-      "inputs": "61ad09a18559c256f12fb693790e16a002984d780f3ebc10272f4bcddd2b6718",
-      "png": "aaeece4d4a32e9c13f78da3075061a4895cc64941f9b0ef5478fc3f1bc1f7721"
+      "inputs": "9adea868c0288a51398f99aaa18eabaa6d97b272de358407e4306d5ccdc91ac2",
+      "png": "8783c3cf99c128968e42cd043a9d50693a4326ec38faf935df032f6cdf87b035"
     },
     "/blog": {
-      "inputs": "6771f84d365ac191bf74c3a55ab5a7b2cd48d1e8f9fc44651f595f95620ab609",
-      "png": "d21fe6cd1f021206c6f4fc096687d5fe6a65f536dbcac534f375035e8b0fe019"
+      "inputs": "7051f55de452fe1c612d8f7704134236a6855087c124dfd90ff5e3d79a8315e0",
+      "png": "683e3c8d1a97a167551a2e1fc4f72be2b25a26f803d1b5be9516a898fe4b0da8"
     },
     "/blog/launch": {
-      "inputs": "a0e42c2e4074fe3fdb3c8e0dde0d78b4bf9cbaea2de15e7adf8baa963b11c02d",
-      "png": "bcebcb2e768b81aaf047d66aaf3b55c32b4a533a93089bccbc16ccbc95ac8779"
+      "inputs": "761a64ef66599b83934608de7d30c94b5d30b77a92d029da196912167b728b62",
+      "png": "c1962ba85148dde8518b15f4cd9aab302f50ab45a424cc9e7b9f0c069ad6b5f2"
     },
     "/registry": {
-      "inputs": "b62be3f576e9da5c570c836e6cad9bff4221db78897a5d591744eb44c86475d2",
-      "png": "204014cb8cbc60fededa5663021bb71e446f8c31a0d038ddddd3fcb7d0098aaf"
+      "inputs": "1cfb6347ea62b91b38c223d1c255400eea795a75a236b02020823fbd58288015",
+      "png": "01a4ead1fcfe438602712a1f7ee7b3048eb665a2ebf1e820bd555c87cc6df94f"
     },
     "/docs": {
-      "inputs": "912a846558f40ef7d06bc670b5abd2a35d74f3c5332153034ad3c73f75edc5c0",
-      "png": "079e27f21cffb1f4bfd1ed9a8cc045b087c9bb42f70caaeb03fbda3e76643986"
+      "inputs": "1ed4649e25edee8c98ad94f52c893847702cd9c7ba6d6adb2c1a559f8bd40b48",
+      "png": "157fdb12f34f5987492531ce946c189a3ef918fff767add7950df4bf82ca7872"
     }
   }
 }

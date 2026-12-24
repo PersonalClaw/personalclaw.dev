@@ -151,3 +151,14 @@ test("a re-pin, a reworded page or a new page leaves the committed frames stale,
   const extra = staleFrames(specs.slice(0, 1), { stamp: fresh, map: {} });
   assert.ok(extra.includes("the stamp has a frame for /, which has no frame inputs"));
 });
+
+test("a frame names the release its picture shows only when it speaks for another one", () => {
+  const published = { versionLabel: "v0.4.8", statusLabel: "Verified release" };
+  const pages = [
+    { path: "/release", title: "t", description: "d" },
+    { path: "/blog/launch", title: "t", description: "d", verifiedAgainst: "v0.4.5" }
+  ];
+  const said = (captured) => frameSpecs({ routes: pages, release: published, shots, captured }).map((spec) => spec.release);
+  assert.deepEqual(said("0.4.8"), ["PersonalClaw v0.4.8 · Verified release", "Checked against PersonalClaw v0.4.5 · Picture from 0.4.8"]);
+  assert.deepEqual(said("0.4.5"), ["PersonalClaw v0.4.8 · Picture from 0.4.5", "Checked against PersonalClaw v0.4.5"]);
+});

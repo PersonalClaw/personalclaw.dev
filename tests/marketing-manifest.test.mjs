@@ -12,6 +12,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
+import { load } from "cheerio";
+
+import { captureNote, captureNoteProblems, captureReleaseProblem } from "../src/data/capture-release.mjs";
 import { loadingCuts } from "../scripts/clip-loading.mjs";
 import { manifestProblems } from "../scripts/validate-marketing-manifest.mjs";
 
@@ -19,14 +22,14 @@ const root = new URL("..", import.meta.url).pathname;
 const real = JSON.parse(readFileSync(join(root, "marketing/screenshots.manifest.json"), "utf8"));
 
 /** A site holding *manifest*, the schema, every file the manifest names, and *extra* files. */
-function site(manifest, extra = {}) {
+function site(manifest, extra = {}, version = manifest.targetRelease) {
   const dir = mkdtempSync(join(tmpdir(), "manifest-"));
   mkdirSync(join(dir, "marketing"), { recursive: true });
   mkdirSync(join(dir, "src", "assets"), { recursive: true });
   mkdirSync(join(dir, "public", "media"), { recursive: true });
   cpSync(join(root, "marketing/screenshots.schema.json"), join(dir, "marketing/screenshots.schema.json"));
   writeFileSync(join(dir, "marketing/screenshots.manifest.json"), JSON.stringify(manifest));
-  writeFileSync(join(dir, "package.json"), JSON.stringify({ version: manifest.targetRelease }));
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ version }));
   const files = new Set();
   for (const shot of manifest.shots) {
     if (shot.status === "shipping") files.add(shot.asset);
@@ -48,10 +51,10 @@ function site(manifest, extra = {}) {
 }
 
 /** The problems the validator finds once *plant* changes a copy of the real manifest. */
-function problemsAfter(plant, extra) {
+function problemsAfter(plant, extra, version) {
   const manifest = structuredClone(real);
   const without = plant(manifest) ?? {};
-  const dir = site(manifest, extra);
+  const dir = site(manifest, extra, version);
   try {
     for (const rel of without.remove ?? []) rmSync(join(dir, rel));
     return manifestProblems(dir).problems;
@@ -70,6 +73,16 @@ test("the real manifest passes, with the tour declared", () => {
 
 test("a copy of the manifest with every file it names passes", () => {
   assert.deepEqual(problemsAfter(() => {}), []);
+});
+
+test("pictures of an older release pass, and of a newer one fail", () => {
+  const drift = (version) => problemsAfter((m) => {
+    m.targetRelease = "0.4.5";
+    m.videos.find((video) => video.id === "release-clip").status = "new-needs-placement";
+  }, {}, version).filter((p) => /capture\/release drift/.test(p));
+  assert.deepEqual(drift("0.4.5"), []);
+  assert.deepEqual(drift("0.4.10"), []);
+  assert.match(drift("0.4.4")[0] ?? "", /never another/);
 });
 
 test("a shipping video whose output is missing fails", () => {
@@ -179,3 +192,48 @@ test("a loading stretch that does not end after it starts fails", () => {
   assert.ok(problems.some((problem) => /app-install" marks a loading stretch that does not end after it starts: 5–5 s/.test(problem)), problems.join("\n"));
 });
 
+// The release the site's pictures show (src/data/capture-release.mjs): it may be the published one
+// or an older one the pages name, and nothing else. Each case plants one way to get that wrong.
+
+test("the published release and an older one are allowed", () => {
+  for (const captured of ["0.4.8", "0.4.7", "0.4.5", "0.3.12", "0.4.7-rc.1"]) {
+    assert.equal(captureReleaseProblem(captured, "0.4.8"), null, captured);
+  }
+});
+
+test("a newer release fails, read as numbers and not as text", () => {
+  for (const captured of ["0.4.9", "0.4.10", "0.5.0", "1.0.0"]) {
+    assert.match(captureReleaseProblem(captured, "0.4.8") ?? "", /never another/, captured);
+  }
+});
+
+test("a candidate of the published release is not the release", () => {
+  assert.match(captureReleaseProblem("0.4.8-rc.1", "0.4.8") ?? "", /never another/);
+});
+
+test("no release, or something that is not one, fails", () => {
+  for (const captured of [undefined, null, "", "latest", "0.4", 0.4]) {
+    assert.match(captureReleaseProblem(captured, "0.4.8") ?? "", /does not name the release/, String(captured));
+  }
+});
+
+test("the line names the pictures' release, and is not there when they show the published one", () => {
+  assert.equal(captureNote("0.4.8", "0.4.8"), null);
+  assert.equal(captureNote("0.4.5", "0.4.8"), "The pictures and videos of the app on this site show PersonalClaw 0.4.5.");
+});
+
+const page = (body) => load(`<body><footer>${body}</footer></body>`);
+const line = (text) => `<p data-capture-release>${text}</p>`;
+const note = captureNote("0.4.5", "0.4.8");
+
+test("a page with the line passes, and one without it, with two or with other words fails", () => {
+  assert.deepEqual(captureNoteProblems(page(line(note)), "/", note), []);
+  assert.match(captureNoteProblems(page(""), "/", note)[0], /found 0/);
+  assert.match(captureNoteProblems(page(line(note) + line(note)), "/", note)[0], /found 2/);
+  assert.match(captureNoteProblems(page(line(note.replace("0.4.5", "0.4.6"))), "/", note)[0], /not "The pictures/);
+});
+
+test("the line fails once the pictures show the published release", () => {
+  assert.deepEqual(captureNoteProblems(page(""), "/", null), []);
+  assert.match(captureNoteProblems(page(line(note)), "/", null)[0], /but they show this one/);
+});

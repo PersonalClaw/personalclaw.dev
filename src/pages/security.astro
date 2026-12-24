@@ -68,11 +68,13 @@ const limitSource = (limit: { compare?: string; href?: string; href_label?: stri
     : { href: limit.href ?? "/docs/security/limitations", label: limit.href_label ?? "The limitations page" };
 
 // A citation is a file and, after a comma, the symbol in it. The symbol gets its own line, and the
-// path breaks only after a slash, never inside a name. The comma stays in the text, so the link's
-// name is the citation as the data states it.
+// path breaks only after a slash, never inside a name, unless the name is longer than the table's
+// column: then it may break after an underscore. The comma stays in the text, so the link's name is
+// the citation as the data states it.
 const citation = (label: string) => {
   const [path, ...symbol] = label.split(", ");
-  return { path: path.split(/(?<=\/)/), symbol: symbol.join(", ") };
+  const parts = path.split(/(?<=\/)/).flatMap((part) => (part.length > 28 ? part.split(/(?<=_)/) : [part]));
+  return { path: parts, symbol: symbol.join(", ") };
 };
 
 // The verdicts the boundaries carry, defined where the map shows them.
