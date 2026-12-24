@@ -80,7 +80,10 @@ created), because every step below verifies against the published tag.
 4. **Refresh release-sensitive content.** Anything that describes the release
    rather than being generated from it:
    - screenshots and marketing copy per `marketing/README.md` (every *shipping*
-     shot is re-captured each release — a small UI shift changes the shot);
+     shot is re-captured for each release — a small UI shift changes the shot).
+     The pins may go out before the pictures are taken: then `targetRelease` in
+     the marketing manifest keeps naming the older release they show, every page
+     says so in its footer, and the capture pass follows as its own change;
    - the manifest's `clips` and `videos`: record each clip with the shots, then
      `npm run render:videos` renders every shipping video from its composition and
      its poster with it, and fails over a budget. Set each entry's `capturedAt` to

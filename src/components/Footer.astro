@@ -2,6 +2,8 @@
 import { GITHUB_URL, APPS_URL } from "../data/site";
 import { releaseFacts } from "../data/release";
 import { currentOf } from "../data/navigation";
+import { captureNote } from "../data/capture-release.mjs";
+import captures from "../../marketing/screenshots.manifest.json";
 
 interface Props {
   pathname: string;
@@ -21,6 +23,8 @@ const links = [
 
 const releaseState =
   releaseFacts.channel === "released" ? "verified release" : "pinned snapshot";
+// Said only while the pictures of the app show an older release than the one published here.
+const pictures = captureNote(captures.targetRelease, releaseFacts.core.version);
 ---
 
 <footer class="site-footer">
@@ -51,5 +55,6 @@ const releaseState =
   </div>
   <div class="shell footer-bottom">
     <p>Built in the open for people who want to own their agents.</p>
+    {pictures && <p data-capture-release>{pictures}</p>}
   </div>
 </footer>

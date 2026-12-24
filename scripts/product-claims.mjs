@@ -59,6 +59,15 @@ export const CLAIM_TOPICS = Object.freeze({
   egress_allowlist_exclusive: ["allow-list", "allowlist"],
   audit_log: ["audit trail", "audit log", "security log", "tamper-evident"],
   tool_approval: ["tool grant", "per-tool"],
+  app_platform: [
+    "app platform",
+    "everything is an app",
+    "nothing is built in",
+    "install and uninstall",
+    "installs and uninstalls",
+    "uninstall any app",
+    "remove any app"
+  ],
   provider_agnostic: ["provider-agnostic", "vendor-agnostic", "vendor-neutral", "vendor-specific"],
   app_sandbox: ["sandbox", "sandboxed"],
   dep_scan_gate: ["pip-audit", "npm audit", "vulnerable dependency", "vulnerable dependencies"],

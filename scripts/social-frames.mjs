@@ -8,7 +8,8 @@
 //     support sentence (the /docs landing, a post) gives its meta description, and Home, whose
 //     headline is the wordmark the frame already shows, gives its <title> less the site's name;
 //   - the release it speaks for: the release this site publishes, from releaseFacts, or for a
-//     post, the release its claims were verified against (its `verifiedAgainst`);
+//     post, the release its claims were verified against (its `verifiedAgainst`); and the release
+//     its capture shows, whenever that is another one;
 //   - one capture from marketing/screenshots.manifest.json, chosen per route below, with the
 //     alt text the manifest gives it where it is placed.
 //
@@ -80,10 +81,14 @@ function captureAlt(shot) {
  *   routes: { path: string, title: string, description: string, verifiedAgainst?: string }[],
  *     where `title` and `description` are the frame's two lines (see `pageWords`),
  *   release: { versionLabel: string, statusLabel: string },
+ *   captured?: string, the release the captures show (the manifest's `targetRelease`),
  *   shots: { id: string, asset: string, appView: string, placements?: { alt?: string }[] }[]
  * }} input
  */
-export function frameSpecs({ routes, release, shots }) {
+export function frameSpecs({ routes, release, shots, captured }) {
+  // The status gives way to the picture's release, so the line stays one line.
+  const line = (words, named, status = "") =>
+    captured && `v${captured}` !== named ? `${words} · Picture from ${captured}` : `${words}${status}`;
   const byId = new Map(shots.map((shot) => [shot.id, shot]));
   return routes
     .filter((route) => Object.hasOwn(FRAME_CAPTURES, route.path))
@@ -96,8 +101,8 @@ export function frameSpecs({ routes, release, shots }) {
         title: route.title,
         description: route.description,
         release: route.verifiedAgainst
-          ? `Checked against PersonalClaw ${route.verifiedAgainst}`
-          : `PersonalClaw ${release.versionLabel} · ${release.statusLabel}`,
+          ? line(`Checked against PersonalClaw ${route.verifiedAgainst}`, route.verifiedAgainst)
+          : line(`PersonalClaw ${release.versionLabel}`, release.versionLabel, ` · ${release.statusLabel}`),
         capture: { id: shot.id, asset: shot.asset, alt: captureAlt(shot) }
       };
     });
@@ -174,10 +179,11 @@ export async function currentSpecs({ distDir = join(root, "dist") } = {}) {
     return path.startsWith("/blog/") ? { path, ...words, verifiedAgainst: verifiedAgainst(path.slice(6)) } : { path, ...words };
   });
   const facts = JSON.parse(readFileSync(join(root, ".generated", "release-facts.json"), "utf8"));
-  const shots = JSON.parse(readFileSync(join(root, "marketing", "screenshots.manifest.json"), "utf8")).shots;
+  const { shots, targetRelease } = JSON.parse(readFileSync(join(root, "marketing", "screenshots.manifest.json"), "utf8"));
   return frameSpecs({
     routes,
     release: { versionLabel: facts.core.versionLabel, statusLabel: facts.status.label },
+    captured: targetRelease,
     shots
   });
 }
